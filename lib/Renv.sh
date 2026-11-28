@@ -8,7 +8,7 @@
 ######################################################################
 p6df::modules::R::Renv::latest::installed() {
 
-  Renv install -l | p6_filter_row_select "[0-9]" | p6_filter_row_from_end "2" | p6_filter_strip_spaces
+  Renv versions --bare | p6_filter_row_select "^[0-9]" | sort -V | p6_filter_row_last "1"
 }
 
 ######################################################################

@@ -56,6 +56,16 @@ p6df::modules::R::external::brews() {
 
   p6df::core::homebrew::cli::brew::install openblas
 
+  # R build deps
+  p6df::core::homebrew::cli::brew::install bzip2
+  p6df::core::homebrew::cli::brew::install curl
+  p6df::core::homebrew::cli::brew::install gcc
+  p6df::core::homebrew::cli::brew::install libdeflate
+  p6df::core::homebrew::cli::brew::install pcre2
+  p6df::core::homebrew::cli::brew::install readline
+  p6df::core::homebrew::cli::brew::install xz
+  p6df::core::homebrew::cli::brew::install zlib
+
   p6_return_void
 }
 
@@ -68,19 +78,22 @@ p6df::modules::R::external::brews() {
 ######################################################################
 p6df::modules::R::langs() {
 
-  # nuke the old one
-  local previous=$(p6df::modules::R::Renv::latest::installed)
-  Renv uninstall -f "$previous"
-
   # get the shiny one
   local latest=$(p6df::modules::R::Renv::latest)
+  # nuke the old one
+  local previous=$(p6df::modules::R::Renv::latest::installed)
+  if [[ -n "$previous" && "$previous" != "$latest" ]]; then
+    Renv uninstall -f "$previous"
+  fi
   local configure_opts="\
 	--without-x \
 	--with-aqua \
 	--enable-R-shlib \
 	--without-blas \
 	--disable-java"
-  CONFIGURE_OPTS="$configure_opts" Renv install "$latest"
+  # R-build does not search the Homebrew prefix for liblzma, bzip2, zlib, pcre2 headers/libs; curl is keg-only
+  local curl_prefix="$HOMEBREW_PREFIX/opt/curl"
+  PATH="$curl_prefix/bin:$PATH" CPPFLAGS="-I$HOMEBREW_PREFIX/include -I$curl_prefix/include" LDFLAGS="-L$HOMEBREW_PREFIX/lib -L$curl_prefix/lib" CONFIGURE_OPTS="$configure_opts" Renv install "$latest"
 
   Renv global "$latest"
   Renv rehash
