@@ -37,31 +37,20 @@ TODO: Add a short summary of this module.
 
 - `p6df::modules::R::deps()`
 - `p6df::modules::R::external::brews()`
-- `p6df::modules::R::home::symlinks()`
-- `p6df::modules::R::langmgr::init()`
 - `p6df::modules::R::langs()`
 - `p6df::modules::R::vscodes()`
 - `str str = p6df::modules::R::prompt::lang()`
   - Synopsis: $XDG_CONFIG_HOME/radian/profile or $HOME/.config/radian/profile (Unix)
-- `words R = p6df::modules::R::prompt::env()`
 
-#### p6df-R/lib
-
-##### p6df-R/lib/Renv.sh
-
-- `p6df::modules::R::Renv::latest()`
-- `p6df::modules::R::Renv::latest::installed()`
 
 ## Hierarchy
 
 ```text
 .
 ├── init.zsh
-├── lib
-│   └── Renv.sh
 └── README.md
 
-2 directories, 3 files
+1 directory, 2 files
 ```
 
 ## Author
