@@ -42,7 +42,6 @@ TODO: Add a short summary of this module.
 - `str str = p6df::modules::R::prompt::lang()`
   - Synopsis: $XDG_CONFIG_HOME/radian/profile or $HOME/.config/radian/profile (Unix)
 
-
 ## Hierarchy
 
 ```text
